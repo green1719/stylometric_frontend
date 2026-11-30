@@ -1,10 +1,18 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
+declare const process: { env: Record<string, string | undefined> }
+
+const pages = process.env.VITE_DEPLOY_TARGET === 'pages'
+const pagesBase = process.env.VITE_PAGES_BASE || '/stylometric_frontend/'
+
 export default defineConfig({
+  base: pages ? pagesBase : '/',
+  define: { __PAGES_MOCK__: JSON.stringify(pages) },
   plugins: [react()],
   server: {
     port: 3000,
+    host: '127.0.0.1',
     proxy: {
       // API is intentionally accessed through Vite so the browser sees one origin.
       '/api': {

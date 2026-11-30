@@ -1,0 +1,14 @@
+{
+  "name": "Стилометрия — корпус текстовых образцов",
+  "short_name": "Стилометрия",
+  "description": "Каталог текстовых образцов и показатели стилометрии",
+  "start_url": "./grid",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ededed",
+  "theme_color": "#38393d",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

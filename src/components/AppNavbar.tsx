@@ -46,11 +46,11 @@ export function AppNavbar() {
   return (
     <nav className="bottom-nav" aria-label="Основная навигация">
       <NavLink to="/feed" className={({ isActive }) => `nav-item${isActive ? ' nav-item--active' : ''}`} aria-label="Лента"><TabIcon name="feed" /><span>Лента</span></NavLink>
-      {status === 'authenticated'
+      {__PAGES_MOCK__ ? null : status === 'authenticated'
         ? <NavLink to="/add" className={({ isActive }) => `nav-item${isActive ? ' nav-item--active' : ''}`} aria-label="Добавить"><TabIcon name="add" /><span>Добавить</span></NavLink>
         : <span className="nav-item nav-item--disabled" aria-disabled="true" title="Добавление доступно после входа"><TabIcon name="add" /><span>Добавить</span></span>}
       <NavLink to="/grid" className={({ isActive }) => `nav-item${isActive ? ' nav-item--active' : ''}`} aria-label="Плитка"><TabIcon name="grid" /><span>Плитка</span></NavLink>
-      {status === 'authenticated'
+      {__PAGES_MOCK__ ? null : status === 'authenticated'
         ? <button type="button" className="nav-item nav-item--button" onClick={() => void logout()} disabled={isLoggingOut} aria-label="Выход"><TabIcon name="login" /><span>{isLoggingOut ? 'Выход…' : 'Выход'}</span></button>
         : <NavLink to="/login" className={({ isActive }) => `nav-item${isActive ? ' nav-item--active' : ''}`} aria-label="Вход"><TabIcon name="login" /><span>Вход</span></NavLink>}
     </nav>

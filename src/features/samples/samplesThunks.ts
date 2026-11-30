@@ -31,6 +31,10 @@ export const loadStylometrySamples = createAsyncThunk<
     const { auth, filters } = getState()
     const isAuthenticated = auth.status === 'authenticated'
 
+    if (__PAGES_MOCK__) {
+      return { items: TEXT_SAMPLES_MOCK, source: 'mock' }
+    }
+
     stylometryApi.setSecurityData(auth.accessToken)
 
     dispatch(setInteractionBlocked(true))
@@ -103,10 +107,10 @@ export const createStylometryDraft = createAsyncThunk<TextSample, CreateStylomet
         { text: `${author.trim()}\n${description.trim()}`, image, video },
         { secure: true },
       )
-      if (!response.data.draft) return rejectWithValue('Сервер не вернул созданный черновик.')
+      if (!response.data.draft) return rejectWithValue('Сервер не вернул загруженный образец.')
       return mapStylometrySample(response.data.draft)
     } catch (error) {
-      return rejectWithValue(apiErrorMessage(error, 'Не удалось сохранить черновик.'))
+      return rejectWithValue(apiErrorMessage(error, 'Не удалось загрузить образец.'))
     } finally {
       dispatch(setInteractionBlocked(false))
     }
@@ -126,7 +130,7 @@ export const publishStylometryDraft = createAsyncThunk<TextSample, void, { state
       if (!response.data.sample) return rejectWithValue('Сервер не вернул опубликованный образец.')
       return mapStylometrySample(response.data.sample)
     } catch (error) {
-      return rejectWithValue(apiErrorMessage(error, 'Не удалось опубликовать черновик.'))
+      return rejectWithValue(apiErrorMessage(error, 'Не удалось опубликовать образец.'))
     } finally {
       dispatch(setInteractionBlocked(false))
     }

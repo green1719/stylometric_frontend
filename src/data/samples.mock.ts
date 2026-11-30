@@ -1,11 +1,13 @@
 import type { TextSample } from '../types/sample'
+import classicBook from '../assets/classic-book.svg'
+import poetryLibrary from '../assets/poetry-library.svg'
 
 export const TEXT_SAMPLES_MOCK: TextSample[] = [
   {
     id: 1,
     author: 'Лев Толстой',
     excerpt: 'Все смешалось в доме Облонских. Жена узнала, что муж был в связи с бывшею в их доме гувернанткой.',
-    imageUrl: '',
+    imageUrl: classicBook,
     averageSentenceLength: 13.8,
     conjunctionFrequency: 4.1,
     likesCount: 18,
@@ -15,6 +17,7 @@ export const TEXT_SAMPLES_MOCK: TextSample[] = [
   {
     id: 2,
     author: 'Антон Чехов',
+    imageUrl: classicBook,
     excerpt: 'Краткость сестра таланта. В рассказе важны точное наблюдение и простая человеческая интонация.',
     averageSentenceLength: 7.4,
     conjunctionFrequency: 2.8,
@@ -26,7 +29,7 @@ export const TEXT_SAMPLES_MOCK: TextSample[] = [
     id: 5,
     author: 'Фёдор Достоевский',
     excerpt: 'Человек есть тайна. Её надо разгадать, и ежели будешь разгадывать её всю жизнь, то не говори, что потерял время.',
-    imageUrl: '',
+    imageUrl: classicBook,
     videoUrl: '',
     averageSentenceLength: 25,
     conjunctionFrequency: 7.2,
@@ -38,7 +41,7 @@ export const TEXT_SAMPLES_MOCK: TextSample[] = [
     id: 4,
     author: 'Иван Тургенев',
     excerpt: 'Русский язык велик и могуч, когда он помогает увидеть живую речь человека и природу вокруг него.',
-    imageUrl: '',
+    imageUrl: poetryLibrary,
     averageSentenceLength: 18.2,
     conjunctionFrequency: 5.6,
     likesCount: 12,
@@ -49,7 +52,7 @@ export const TEXT_SAMPLES_MOCK: TextSample[] = [
     id: 3,
     author: 'Александр Пушкин',
     excerpt: 'Мороз и солнце, день чудесный. Ещё ты дремлешь, друг прелестный.',
-    imageUrl: '',
+    imageUrl: poetryLibrary,
     videoUrl: '',
     averageSentenceLength: 4.5,
     conjunctionFrequency: 1.7,

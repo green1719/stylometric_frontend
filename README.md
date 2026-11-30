@@ -1,5 +1,7 @@
 # Стилометрия — лабораторная работа № 6
 
+Инструкция по Pages, PWA, HTTPS, адаптивности, диаграмма развёртывания и порядок показа: [LAB6_DEPLOYMENT.md](LAB6_DEPLOYMENT.md).
+
 React + TypeScript + Vite, Redux Toolkit, Axios и клиент, сгенерированный из Swagger. Это отдельный фронтенд для [веб-сервиса Stylometric](https://github.com/green1719/stylometric).
 
 ## Запуск

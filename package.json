@@ -7,6 +7,8 @@
     "api:generate": "swagger-typescript-api generate -p openapi/swagger.json -o src/shared/api/generated -n stylometryApi.ts --axios",
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:pages": "VITE_DEPLOY_TARGET=pages npm run build && cp dist/index.html dist/404.html",
+    "serve:https": "node server/https-proxy.mjs",
     "lint": "eslint .",
     "preview": "vite preview"
   },
