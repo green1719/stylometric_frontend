@@ -198,14 +198,14 @@ h1, h2 { font-weight: 800; letter-spacing: -.02em; }
     display: grid;
     grid-template-columns: minmax(0, 1fr) 48px;
     grid-template-rows: minmax(0, 1fr);
-    grid-template-areas: "main actions";
+    grid-template-areas: "main .";
     align-items: end;
     column-gap: 12px;
     row-gap: 12px;
   }
   .feed-main { grid-area: main; min-width: 0; align-self: end; }
-  .feed-page .feed-side { display: contents; }
-  .feed-page .metrics { position: absolute; top: 0; right: 0; width: 148px; grid-template-columns: minmax(0, 1fr); gap: 5px; }
+  .feed-page .feed-side { position: absolute; right: 0; bottom: 0; display: flex; width: 148px; align-items: flex-end; flex-direction: column; gap: 12px; }
+  .feed-page .metrics { width: 148px; grid-template-columns: minmax(0, 1fr); gap: 5px; }
   .feed-page .metric { min-width: 0; min-height: 43px; gap: 5px; padding: 5px 6px; border-radius: 8px; }
   .feed-page .metric__icon { width: 16px; height: 16px; flex-basis: 16px; }
   .feed-page .metric__icon svg { width: 15px; height: 15px; }
