@@ -44,10 +44,10 @@ PWA устанавливается из Safari через «Поделиться
 
 ```mermaid
 flowchart TB
-  Phone["Телефон: браузер / установленная PWA<br/>React · Redux · Axios · Service Worker"]
-  Desktop["Ноутбук: браузер<br/>React · Redux · Axios"]
-  Pages["GitHub Pages<br/>статический HTML/JS/CSS · manifest · SW<br/>только mock в браузере"]
-  subgraph Laptop["Ноутбук: локальная сеть"]
+  Phone["iPhone 15: браузер / PWA<br/>192.168.1.143 (пример)<br/>React · Redux · Axios · Service Worker"]
+  Desktop["MacBook Air: браузер<br/>192.168.1.142<br/>React · Redux · Axios"]
+  Pages["GitHub Pages: green1719.github.io<br/>185.199.108.153 (одна из A-записей)<br/>статика и mock"]
+  subgraph Laptop["MacBook Air: 192.168.1.142"]
     Proxy["Node.js HTTPS reverse proxy :3443<br/>статика dist · /api · /s3"]
     Go["Go web service :8080<br/>REST API · JWT · бизнес-логика"]
     DB[("PostgreSQL :5432<br/>образцы и пользователи")]

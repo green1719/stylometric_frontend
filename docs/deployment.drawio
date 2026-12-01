@@ -5,16 +5,16 @@
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="phone" value="Телефон&lt;br&gt;Браузер / PWA&lt;br&gt;React · Redux · Axios · SW" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#64748b;fillColor=#f8fafc;fontSize=14;align=center;verticalAlign=middle;" vertex="1" parent="1">
+        <mxCell id="phone" value="iPhone 15 · браузер / PWA&lt;br&gt;192.168.1.143 (пример)&lt;br&gt;React · Redux · Axios · SW" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#64748b;fillColor=#f8fafc;fontSize=14;align=center;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="40" y="90" width="245" height="110" />
         </mxCell>
-        <mxCell id="desktop" value="Ноутбук: браузер&lt;br&gt;React · Redux · Axios" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#64748b;fillColor=#f8fafc;fontSize=14;align=center;verticalAlign=middle;" vertex="1" parent="1">
+        <mxCell id="desktop" value="MacBook Air: браузер&lt;br&gt;192.168.1.142&lt;br&gt;React · Redux · Axios" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#64748b;fillColor=#f8fafc;fontSize=14;align=center;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="40" y="260" width="245" height="95" />
         </mxCell>
-        <mxCell id="pages" value="GitHub Pages&lt;br&gt;HTML · CSS · JS · manifest · SW&lt;br&gt;mock" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#64748b;fillColor=#f8fafc;fontSize=14;align=center;verticalAlign=middle;" vertex="1" parent="1">
+        <mxCell id="pages" value="GitHub Pages · green1719.github.io&lt;br&gt;185.199.108.153 (одна из A-записей)&lt;br&gt;HTML · CSS · JS · SW · mock" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#64748b;fillColor=#f8fafc;fontSize=14;align=center;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="40" y="435" width="245" height="110" />
         </mxCell>
-        <mxCell id="laptop" value="Ноутбук: локальная сеть" style="swimlane;html=1;startSize=42;rounded=1;strokeColor=#64748b;fillColor=#e2e8f0;fontSize=18;" vertex="1" parent="1">
+        <mxCell id="laptop" value="MacBook Air · 192.168.1.142 · локальная сеть" style="swimlane;html=1;startSize=42;rounded=1;strokeColor=#64748b;fillColor=#e2e8f0;fontSize=18;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="370" y="65" width="750" height="700" />
         </mxCell>
         <mxCell id="proxy" value="Node.js HTTPS reverse proxy :3443&lt;br&gt;статика dist · /api · /s3" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#64748b;fillColor=#f8fafc;fontSize=14;align=center;verticalAlign=middle;" vertex="1" parent="laptop">
