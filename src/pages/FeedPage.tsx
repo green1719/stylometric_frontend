@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useAppDispatch, useAppSelector } from '../app/hooks'
 import defaultVideo from '../assets/default-video.mp4'
-import defaultVideoPoster from '../assets/default-video.svg'
+import defaultImage from '../assets/default-image.svg'
 import { proxyMediaUrl } from '../shared/media/proxyMediaUrl'
 import { deleteStylometrySample, toggleStylometryLike } from '../features/samples/samplesThunks'
 
@@ -16,6 +16,7 @@ export function FeedPage() {
   const [currentId, setCurrentId] = useState(Number(id) || samplesItems[0]?.id || 0)
   const sample = samplesItems.find((item) => item.id === currentId) ?? samplesItems[0]
   const videoSource = proxyMediaUrl(sample.videoUrl) || defaultVideo
+  const imageSource = proxyMediaUrl(sample.imageUrl) || defaultImage
 
   useEffect(() => {
     if (id) setCurrentId(Number(id))
@@ -51,7 +52,7 @@ export function FeedPage() {
   if (!sample) return <section className="feed-page"><p className="empty-message">Образцы не найдены.</p></section>
 
   return <section className="feed-page">
-    <video className="feed-media" src={videoSource} poster={defaultVideoPoster} autoPlay muted loop playsInline aria-label={sample.videoUrl ? `Видео к образцу ${sample.author}` : 'Локальная видеозаглушка'} />
+    <video className="feed-media" src={videoSource} poster={imageSource} autoPlay muted loop playsInline aria-label={sample.videoUrl ? `Видео к образцу ${sample.author}` : 'Локальная видеозаглушка'} />
     <div className="feed-shade" aria-hidden="true" />
     <header className="feed-header"><p className="eyebrow">Стилометрия</p><h1>Определение авторства</h1></header>
     <section className="feed-content">

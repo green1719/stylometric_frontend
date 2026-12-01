@@ -179,3 +179,51 @@ h1, h2 { font-weight: 800; letter-spacing: -.02em; }
 @media (min-width: 520px) { body { padding: 24px 0; } .app-shell { min-height: calc(100svh - 48px); border-radius: var(--stylometry-page-radius); box-shadow: 0 30px 80px rgba(0, 0, 0, .16); } .feed-page, .page-content { min-height: calc(100svh - 48px); } .bottom-nav { bottom: 24px; border-radius: 0 0 var(--stylometry-page-radius) var(--stylometry-page-radius); } }
 @media (max-width: 519px) { .bottom-nav { padding-right: 12px; padding-left: 12px; } .nav-item { min-width: 0; } .star-card__body { right: 8px; bottom: 10px; left: 8px; } .star-card__distance { overflow: hidden; font-size: clamp(.7rem, 3vw, .95rem); text-overflow: ellipsis; } .star-card h2 { font-size: clamp(1.05rem, 5vw, 1.5rem); } .filter-form__head { font-size: clamp(.9rem, 4vw, 1.25rem); } .filter-form__extras { flex-wrap: wrap; } .filter-form__extras .form-select { flex: 1 1 110px; } .feed-header { left: 20px; right: 20px; } .feed-content { right: 20px; left: 20px; } }
 @media (max-width: 360px) { .feed-content { right: 18px; left: 18px; } .page-content { padding-right: 18px; padding-left: 18px; } .feed-page .feed-side { width: 128px; } .round-action { width: 52px; height: 52px; min-width: 52px; min-height: 52px; } .nav-icon { width: 46px; height: 46px; min-width: 46px; min-height: 46px; flex-basis: 46px; } .nav-icon--tab svg { width: 25px; height: 25px; } }
+
+@media (max-width: 519px) {
+  :root { --stylometry-navigation-height: 88px; }
+  .bottom-nav { min-height: var(--stylometry-navigation-height); padding-top: 8px; padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+  .nav-item { min-height: 66px; }
+  .nav-icon { width: 44px; height: 44px; min-width: 44px; min-height: 44px; flex-basis: 44px; }
+  .nav-icon--tab svg { width: 26px; height: 26px; }
+  .feed-page { position: relative; height: 100svh; min-height: 520px; }
+  .feed-header { top: max(20px, env(safe-area-inset-top)); right: 18px; left: 18px; max-width: none; }
+  .feed-header .eyebrow, .feed-header h1 { font-size: clamp(1.7rem, 7.5vw, 2rem); line-height: 1.04; }
+  .feed-header .eyebrow { font-size: .75rem; margin-bottom: 4px; font-family: inherit; letter-spacing: .08em; text-transform: uppercase; }
+  .feed-content {
+    top: max(112px, calc(env(safe-area-inset-top) + 104px));
+    right: 18px;
+    bottom: calc(var(--stylometry-navigation-height) + 14px);
+    left: 18px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 48px;
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-areas: "main actions";
+    align-items: end;
+    column-gap: 12px;
+    row-gap: 12px;
+  }
+  .feed-main { grid-area: main; min-width: 0; align-self: end; }
+  .feed-page .feed-side { display: contents; }
+  .feed-page .metrics { position: absolute; top: 0; right: 0; width: 148px; grid-template-columns: minmax(0, 1fr); gap: 5px; }
+  .feed-page .metric { min-width: 0; min-height: 43px; gap: 5px; padding: 5px 6px; border-radius: 8px; }
+  .feed-page .metric__icon { width: 16px; height: 16px; flex-basis: 16px; }
+  .feed-page .metric__icon svg { width: 15px; height: 15px; }
+  .feed-page .metric__label { font-size: .59rem; line-height: 1.08; }
+  .feed-page .metric strong { font-size: .8rem; white-space: nowrap; }
+  .feed-page .feed-actions { grid-area: actions; align-items: center; gap: 7px; }
+  .feed-page .feed-action { width: 48px; gap: 2px; }
+  .feed-page .feed-action .round-action { width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
+  .feed-page .feed-action small { font-size: .68rem; }
+  .feed-page .feed-content h2 { max-width: none; margin-bottom: 6px; font-size: clamp(1.5rem, 6.7vw, 2rem); line-height: 1.02; overflow-wrap: anywhere; }
+  .feed-page .description { max-width: none; font-size: .9rem; line-height: 1.28; }
+  .feed-page .description__more { font-size: .88rem; }
+  .feed-page .description[open] { max-height: 150px; overflow-y: auto; }
+}
+
+@media (max-width: 519px) and (max-height: 650px) {
+  .feed-content { row-gap: 8px; }
+  .feed-page .metric { min-height: 40px; }
+  .feed-page .feed-actions { gap: 5px; }
+  .feed-page .feed-action .round-action { width: 40px; height: 40px; min-width: 40px; min-height: 40px; }
+}
