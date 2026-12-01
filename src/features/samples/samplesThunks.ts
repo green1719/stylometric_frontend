@@ -60,6 +60,28 @@ export const loadStylometrySamples = createAsyncThunk<
   },
 )
 
+/** Refresh one published sample when its detail page opens on another device. */
+export const loadStylometrySample = createAsyncThunk<
+  TextSample,
+  number,
+  { state: RootState; rejectValue: string }
+>(
+  'stylometrySamples/loadOne',
+  async (id, { getState, rejectWithValue }) => {
+    const { auth } = getState()
+    stylometryApi.setSecurityData(auth.accessToken)
+    try {
+      const response = await stylometryApi.api.samplesFeedList(
+        { stylometry_id: id },
+        { secure: auth.status === 'authenticated' },
+      )
+      return mapStylometrySample(response.data)
+    } catch (error) {
+      return rejectWithValue(apiErrorMessage(error, 'Не удалось обновить карточку.'))
+    }
+  },
+)
+
 /**
  * The add page must restore the one server-side draft belonging to the
  * authenticated user. A missing draft is a valid API response, not an error.

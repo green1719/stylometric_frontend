@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { ArrowLeft, Calendar3, Film, Heart, PlayFill, Type } from 'react-bootstrap-icons'
 import { Container } from 'react-bootstrap'
 import { Link, useNavigate, useParams } from 'react-router-dom'
@@ -6,7 +7,7 @@ import defaultImage from '../assets/default-image.svg'
 import defaultVideo from '../assets/default-video.mp4'
 import defaultVideoPoster from '../assets/default-video.svg'
 import { proxyMediaUrl } from '../shared/media/proxyMediaUrl'
-import { deleteStylometrySample, toggleStylometryLike } from '../features/samples/samplesThunks'
+import { deleteStylometrySample, loadStylometrySample, toggleStylometryLike } from '../features/samples/samplesThunks'
 
 export function SamplePage() {
   const { id } = useParams()
@@ -16,6 +17,13 @@ export function SamplePage() {
   const authStatus = useAppSelector((state) => state.auth.status)
   const isInteractionBlocked = useAppSelector((state) => state.ui.isInteractionBlocked)
   const sample = samplesItems.find((item) => item.id === Number(id))
+
+  useEffect(() => {
+    if (__PAGES_MOCK__) return
+    const sampleId = Number(id)
+    if (Number.isSafeInteger(sampleId) && sampleId > 0) void dispatch(loadStylometrySample(sampleId))
+  }, [dispatch, id])
+
   if (!sample) return <Container className="page-content"><h1>Карточка не найдена</h1><Link to="/grid">Вернуться к плитке</Link></Container>
   const imageSource = proxyMediaUrl(sample.imageUrl) || defaultImage
   const videoSource = proxyMediaUrl(sample.videoUrl) || defaultVideo

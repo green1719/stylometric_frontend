@@ -1,7 +1,7 @@
 import { createSlice } from '@reduxjs/toolkit'
 import { TEXT_SAMPLES_MOCK } from '../../data/samples.mock'
 import type { TextSample } from '../../types/sample'
-import { createStylometryDraft, deleteStylometrySample, loadStylometryDraft, loadStylometrySamples, publishStylometryDraft, toggleStylometryLike } from './samplesThunks'
+import { createStylometryDraft, deleteStylometrySample, loadStylometryDraft, loadStylometrySample, loadStylometrySamples, publishStylometryDraft, toggleStylometryLike } from './samplesThunks'
 
 export type SamplesSource = 'mock' | 'api'
 export type RequestStatus = 'idle' | 'loading' | 'succeeded' | 'failed'
@@ -41,6 +41,16 @@ const samplesSlice = createSlice({
       .addCase(loadStylometrySamples.rejected, (state, action) => {
         state.status = 'failed'
         state.error = action.payload ?? 'Не удалось загрузить образцы.'
+      })
+      .addCase(loadStylometrySample.fulfilled, (state, action) => {
+        state.items = state.items.some((item) => item.id === action.payload.id)
+          ? state.items.map((item) => item.id === action.payload.id ? action.payload : item)
+          : [...state.items, action.payload]
+        state.source = 'api'
+        state.error = null
+      })
+      .addCase(loadStylometrySample.rejected, (state, action) => {
+        state.error = action.payload ?? 'Не удалось обновить карточку.'
       })
       .addCase(loadStylometryDraft.pending, (state) => {
         state.status = 'loading'

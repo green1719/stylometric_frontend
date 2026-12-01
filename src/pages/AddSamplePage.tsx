@@ -66,7 +66,7 @@ export function AddSamplePage() {
 
   return (
     <Container className="page-content add-page">
-      <header className="page-header"><h1>Добавить образец</h1><p>Укажите автора и текст, добавьте изображение и видео, затем опубликуйте образец.</p></header>
+      <header className="page-header"><h1>Добавить образец</h1></header>
       {draft
         ? <section className="draft-ready" aria-live="polite">
             <strong>Образец «{draft.author}» загружен и ожидает публикации.</strong>
