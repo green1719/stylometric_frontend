@@ -161,13 +161,6 @@ h1, h2 { font-weight: 800; letter-spacing: -.02em; }
 .nav-item--button:disabled { cursor: wait; opacity: .65; }
 .auth-page { display: flex; flex-direction: column; gap: 24px; }
 .auth-form { display: grid; gap: 16px; padding: 20px; border: 1px solid var(--stylometry-color-border); border-radius: 14px; background: var(--stylometry-color-surface); box-shadow: 0 10px 28px var(--stylometry-color-shadow); }
-.classic-preset { display: grid; align-items: center; margin: 18px 0; padding: 16px; border: 1px solid #d9dcdf; border-radius: 14px; gap: 14px; background: linear-gradient(135deg, #fbfbfa, #f0f1f1); box-shadow: 0 10px 24px rgba(34, 35, 37, .06); }
-.classic-preset > div { display: grid; gap: 3px; }
-.classic-preset span { color: #777a7d; font-size: .72rem; font-weight: 750; letter-spacing: .055em; text-transform: uppercase; }
-.classic-preset strong { color: #35363a; font-family: Georgia, "Times New Roman", serif; font-size: 1.25rem; font-weight: 500; }
-.classic-preset p { margin: 2px 0 0; color: #74767a; font-size: .82rem; line-height: 1.35; }
-.classic-preset .btn { border-color: var(--stylometry-color-nav); background: var(--stylometry-color-nav); }
-.classic-preset .btn:hover, .classic-preset .btn:focus-visible { border-color: var(--stylometry-color-nav-hover); background: var(--stylometry-color-nav-hover); }
 .auth-form .form-label { margin-bottom: 6px; font-weight: 700; }
 .auth-form .btn { border-color: var(--stylometry-color-nav); background: var(--stylometry-color-nav); }
 .auth-form .btn:hover, .auth-form .btn:focus-visible { border-color: var(--stylometry-color-nav-hover); background: var(--stylometry-color-nav-hover); }
@@ -177,6 +170,8 @@ h1, h2 { font-weight: 800; letter-spacing: -.02em; }
 .draft-preview .form-control { color: #33483a; border-color: #c6d9ca; background: rgba(255, 255, 255, .82); }
 .draft-ready span { color: #3b6748; font-size: .88rem; line-height: 1.4; }
 .draft-ready .btn { justify-self: start; border-color: var(--stylometry-color-nav); background: var(--stylometry-color-nav); }
+.upload-preview { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); }
+.upload-preview img, .upload-preview video { width: 100%; max-height: 240px; border-radius: 10px; object-fit: cover; background: #e8e8e8; }
 .feed-action--liked .round-action { color: #ffb8b8; background: #652e37; }
 .feed-action:disabled { cursor: wait; opacity: .65; }
 

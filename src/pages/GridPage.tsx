@@ -30,7 +30,7 @@ export function GridPage() {
     <Container className="page-content grid-page-content">
       <header className="page-header"><h1>Корпус текстовых образцов</h1></header>
       <SampleFilter query={query} maxLength={maxLength} topic={topic} onQueryChange={(value) => dispatch(setQuery(value))} onMaxLengthChange={(value) => dispatch(setMaxLength(value))} onTopicChange={(value) => dispatch(setTopic(value))} onReset={() => dispatch(resetFilters())} disabled={isInteractionBlocked} />
-      {status === 'loading' && <p className="loading-message"><Spinner size="sm" aria-hidden="true" /> Загрузка образцов…</p>}
+      {status === 'loading' && <p className="loading-message"><Spinner as="span" size="sm" aria-hidden="true" /> Загрузка образцов…</p>}
       {error && <p className="error-message" role="alert">{error}</p>}
       <p className="visually-hidden" aria-live="polite">Найдено образцов: {samples.length}</p>
       <Row xs={2} className="star-grid g-0">

@@ -65,7 +65,7 @@ const samplesSlice = createSlice({
       })
       .addCase(createStylometryDraft.rejected, (state, action) => {
         state.status = 'failed'
-        state.error = action.payload ?? 'Не удалось сохранить черновик.'
+        state.error = action.payload ?? 'Не удалось загрузить образец.'
       })
       .addCase(publishStylometryDraft.pending, (state) => {
         state.status = 'loading'
@@ -79,7 +79,7 @@ const samplesSlice = createSlice({
       })
       .addCase(publishStylometryDraft.rejected, (state, action) => {
         state.status = 'failed'
-        state.error = action.payload ?? 'Не удалось опубликовать черновик.'
+        state.error = action.payload ?? 'Не удалось опубликовать образец.'
       })
       .addCase(toggleStylometryLike.fulfilled, (state, action) => {
         state.items = state.items.map((item) => item.id === action.payload.id ? action.payload : item)
