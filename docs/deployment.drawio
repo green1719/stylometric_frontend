@@ -29,7 +29,7 @@
         <mxCell id="pg" value="PostgreSQL :5432&lt;br&gt;образцы · пользователи" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#64748b;fillColor=#f8fafc;fontSize=14;align=center;verticalAlign=middle;" vertex="1" parent="docker">
           <mxGeometry as="geometry" x="35" y="210" width="180" height="85" />
         </mxCell>
-        <mxCell id="redis" value="Redis :6379&lt;br&gt;сессии · blacklist" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#64748b;fillColor=#f8fafc;fontSize=14;align=center;verticalAlign=middle;" vertex="1" parent="docker">
+        <mxCell id="redis" value="Redis :6379&lt;br&gt;JWT blacklist" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#64748b;fillColor=#f8fafc;fontSize=14;align=center;verticalAlign=middle;" vertex="1" parent="docker">
           <mxGeometry as="geometry" x="235" y="210" width="180" height="85" />
         </mxCell>
         <mxCell id="minio" value="MinIO :9000&lt;br&gt;изображения · видео" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#64748b;fillColor=#f8fafc;fontSize=14;align=center;verticalAlign=middle;" vertex="1" parent="docker">

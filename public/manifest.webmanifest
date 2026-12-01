@@ -5,6 +5,7 @@
   "start_url": "./grid",
   "scope": "./",
   "display": "standalone",
+  "orientation": "portrait-primary",
   "background_color": "#ededed",
   "theme_color": "#38393d",
   "icons": [

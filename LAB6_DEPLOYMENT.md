@@ -51,7 +51,7 @@ flowchart TB
     Proxy["Node.js HTTPS reverse proxy :3443<br/>статика dist · /api · /s3"]
     Go["Go web service :8080<br/>REST API · JWT · бизнес-логика"]
     DB[("PostgreSQL :5432<br/>образцы и пользователи")]
-    Redis[("Redis :6379<br/>сессии / blacklist")]
+    Redis[("Redis :6379<br/>JWT blacklist")]
     Minio[("MinIO :9000<br/>изображения и видео")]
   end
   Phone -->|"HTTPS GET статика / PWA"| Pages
