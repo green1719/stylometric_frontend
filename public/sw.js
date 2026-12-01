@@ -1,5 +1,5 @@
 /* The worker scope is / locally and /<repo>/ on GitHub Pages. */
-const CACHE = 'stylometry-shell-v1'
+const CACHE = 'stylometry-shell-v2'
 const root = new URL('./', self.location.href)
 
 self.addEventListener('install', (event) => {

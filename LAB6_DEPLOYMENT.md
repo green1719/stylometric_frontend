@@ -44,7 +44,7 @@ PWA устанавливается из Safari через «Поделиться
 
 ```mermaid
 flowchart TB
-  Phone["iPhone 15: браузер / PWA<br/>192.168.1.143 (пример)<br/>React · Redux · Axios · Service Worker"]
+  Phone["iPhone 15: браузер / PWA<br/>192.168.1.143<br/>React · Redux · Axios · Service Worker"]
   Desktop["MacBook Air: браузер<br/>192.168.1.142<br/>React · Redux · Axios"]
   Pages["GitHub Pages: green1719.github.io<br/>185.199.108.153 (одна из A-записей)<br/>статика и mock"]
   subgraph Laptop["MacBook Air: 192.168.1.142"]
