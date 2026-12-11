@@ -9,6 +9,8 @@ import type { TextSample } from '../../types/sample'
 export interface LoadStylometrySamplesResult {
   items: TextSample[]
   source: 'api' | 'mock'
+  total: number
+  page: number
 }
 
 function apiErrorMessage(error: unknown, fallback: string): string {
@@ -23,16 +25,16 @@ function apiErrorMessage(error: unknown, fallback: string): string {
  */
 export const loadStylometrySamples = createAsyncThunk<
   LoadStylometrySamplesResult,
-  void,
+  number,
   { state: RootState; rejectValue: string }
 >(
   'stylometrySamples/loadList',
-  async (_, { dispatch, getState, rejectWithValue }) => {
+  async (page, { dispatch, getState, rejectWithValue }) => {
     const { auth, filters } = getState()
     const isAuthenticated = auth.status === 'authenticated'
 
     if (__PAGES_MOCK__) {
-      return { items: TEXT_SAMPLES_MOCK, source: 'mock' }
+      return { items: TEXT_SAMPLES_MOCK.slice((page - 1) * 20, page * 20), source: 'mock', total: TEXT_SAMPLES_MOCK.length, page }
     }
 
     stylometryApi.setSecurityData(auth.accessToken)
@@ -40,17 +42,19 @@ export const loadStylometrySamples = createAsyncThunk<
     dispatch(setInteractionBlocked(true))
     try {
       const response = await stylometryApi.api.samplesList(
-        { stylometry_avg_len: filters.maxLength },
+        { stylometry_avg_len: filters.maxLength, page, limit: 20 },
         { secure: isAuthenticated },
       )
 
       return {
         items: (response.data.items ?? []).map(mapStylometrySample),
         source: 'api',
+        total: response.data.total ?? 0,
+        page,
       }
     } catch {
       if (!isAuthenticated) {
-        return { items: TEXT_SAMPLES_MOCK, source: 'mock' }
+        return { items: TEXT_SAMPLES_MOCK.slice((page - 1) * 20, page * 20), source: 'mock', total: TEXT_SAMPLES_MOCK.length, page }
       }
 
       return rejectWithValue('Не удалось получить образцы из веб-сервиса. Повторите запрос.')

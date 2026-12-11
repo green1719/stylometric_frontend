@@ -12,6 +12,8 @@ export interface SamplesState {
   source: SamplesSource
   status: RequestStatus
   error: string | null
+  total: number
+  page: number
 }
 
 const initialState: SamplesState = {
@@ -20,6 +22,8 @@ const initialState: SamplesState = {
   source: 'mock',
   status: 'idle',
   error: null,
+  total: TEXT_SAMPLES_MOCK.length,
+  page: 1,
 }
 
 const samplesSlice = createSlice({
@@ -35,6 +39,8 @@ const samplesSlice = createSlice({
       .addCase(loadStylometrySamples.fulfilled, (state, action) => {
         state.items = action.payload.items
         state.source = action.payload.source
+        state.total = action.payload.total
+        state.page = action.payload.page
         state.status = 'succeeded'
         state.error = null
       })

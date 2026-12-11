@@ -71,6 +71,9 @@ export interface HandlerSwaggerRegisteredResponse {
 
 export interface HandlerSwaggerSampleListResponse {
   items?: SerializerSampleResponseDTO[];
+  page?: number;
+  limit?: number;
+  total?: number;
 }
 
 export interface SerializerSampleResponseDTO {
@@ -331,6 +334,8 @@ export class Api<
       query?: {
         /** Максимальная средняя длина предложения, от 0 до 30 */
         stylometry_avg_len?: number;
+        page?: number;
+        limit?: number;
       },
       params: RequestParams = {},
     ) =>
